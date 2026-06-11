@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Kindergarten School</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+:root{
+    --navy:#12325d;
+    --navy-dark:#0b2342;
+    --gold:#ffc928;
+    --white:#ffffff;
+    --light:#f6f8fc;
+    --text:#444;
+    --shadow:0 12px 30px rgba(0,0,0,.12);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins','Hind Siliguri',sans-serif;
+    background:#fff;
+    color:var(--text);
+    line-height:1.7;
+}
+
+.container{
+    width:min(1200px,92%);
+    margin:auto;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:999;
+    padding:16px 0;
+    transition:.3s;
+}
+
+.navbar.scrolled{
+    background:rgba(11,35,66,.95);
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.nav-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#fff;
+    font-size:1.5rem;
+    font-weight:800;
+    text-decoration:none;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.portal-btn{
+    background:var(--gold);
+    color:#111 !important;
+    padding:12px 18px;
+    border-radius:50px;
+    font-weight:700 !important;
+    box-shadow:0 8px 20px rgba(255,201,40,.4);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(10,20,45,.65),rgba(10,20,45,.65)),
+    url("PLACEHOLDER_AI_HERO_IMAGE.jpg") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+}
+
+.hero-content{
+    max-width:850px;
+    margin:auto;
+}
+
+.hero h1{
+    font-size:clamp(2.3rem,5vw,4.8rem);
+    font-weight:800;
+    line-height:1.15;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.1rem;
+    margin-bottom:30px;
+}
+
+.cta-btn{
+    display:inline-block;
+    background:var(--gold);
+    color:#111;
+    padding:15px 30px;
+    border-radius:60px;
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
+}
+
+.cta-btn:hover{
+    transform:translateY(-4px);
+}
+
+/* SECTIONS */
+
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    color:var(--navy);
+    font-size:2.3rem;
+}
+
+.section-title p{
+    color:#666;
+}
+
+/* ABOUT */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:#fff;
+    padding:35px;
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card i{
+    font-size:2.5rem;
+    color:var(--gold);
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:var(--navy);
+    margin-bottom:10px;
+}
+
+/* NOTICE */
+
+.notice-wrapper{
+    background:var(--light);
+}
+
+.notice-board{
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+.notice-item{
+    padding:18px;
+    border-left:5px solid var(--gold);
+    background:#fafafa;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.notice-item:last-child{
+    margin-bottom:0;
+}
+
+/* SOCIAL */
+
+.social-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:30px;
+}
+
+.facebook-box,
+.info-card{
+    background:#fff;
+    border-radius:22px;
+    padding:30px;
+    box-shadow:var(--shadow);
+}
+
+.facebook-box{
+    min-height:420px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#f5f7ff,#ffffff);
+}
+
+.info-card h3{
+    color:var(--navy);
+    margin-bottom:20px;
+}
+
+.info-card input,
+.info-card textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin-bottom:14px;
+    font-family:inherit;
+}
+
+.info-card button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:var(--navy);
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--navy-dark);
+    color:#fff;
+    text-align:center;
+    padding:40px 20px;
+}
+
+footer h3{
+    margin-bottom:12px;
+}
+
+footer p{
+    opacity:.9;
+}
+
+/* MOBILE */
+
+.menu-toggle{
+    display:none;
+    color:#fff;
+    font-size:1.6rem;
+    cursor:pointer;
+}
+
+@media(max-width:900px){
+
+    .about-grid,
+    .social-grid{
+        grid-template-columns:1fr;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:75px;
+        right:4%;
+        width:260px;
+        background:rgba(11,35,66,.98);
+        flex-direction:column;
+        padding:25px;
+        border-radius:18px;
+        display:none;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+        <a href="#" class="logo">🌟 Kindergarten School</a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#notice">Notice Board</a>
+            <a href="#contact">Contact</a>
+            <a href="#" class="portal-btn">eSkooly Portal</a>
+        </div>
+
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Empowering Little Minds for a Brighter Tomorrow</h1>
+            <p>
+                A nurturing environment where children learn, play, explore,
+                and grow with confidence for a successful future.
+            </p>
+            <a href="#" class="cta-btn">Admission Open 2026</a>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>Why Choose Us</h2>
+            <p>Building strong foundations for lifelong learning.</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="card">
+                <i class="fas fa-heart"></i>
+                <h3>Caring Environment</h3>
+                <p>
+                    Safe, supportive, and child-friendly atmosphere where every
+                    student feels valued and inspired.
+                </p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-laptop"></i>
+                <h3>Smart Classrooms</h3>
+                <p>
+                    Interactive technology and engaging teaching methods for
+                    modern learning experiences.
+                </p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-futbol"></i>
+                <h3>Extracurricular Activities</h3>
+                <p>
+                    Creative arts, sports, cultural events, and leadership
+                    programs to nurture talents.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="notice-wrapper" id="notice">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Notice Board</h2>
+            <p>Latest announcements and updates.</p>
+        </div>
+
+        <div class="notice-board">
+
+            <div class="notice-item">
+                📢 Admission for Session 2026 is now open.
+            </div>
+
+            <div class="notice-item">
+                🎉 Summer Vacation starts from 15 June 2026.
+            </div>
+
+            <div class="notice-item">
+                📝 Mid-Term Examination Routine will be published soon.
+            </div>
+
+            <!-- ADD MORE NOTICES HERE -->
+
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Social & Automation Zone</h2>
+            <p>Stay connected with our school community.</p>
+        </div>
+
+        <div class="social-grid">
+
+            <div class="facebook-box">
+
+                <!-- PASTE FACEBOOK PAGE IFRAME HERE -->
+
+                <div style="text-align:center;">
+                    <i class="fab fa-facebook" style="font-size:70px;color:#1877f2;"></i>
+                    <p style="margin-top:15px;">Facebook Page Feed Area</p>
+                </div>
+
+            </div>
+
+            <div class="info-card">
+
+                <h3>Contact Us</h3>
+
+                <form>
+                    <input type="text" placeholder="Parent Name">
+                    <input type="email" placeholder="Email Address">
+                    <input type="tel" placeholder="Phone Number">
+                    <textarea rows="5" placeholder="Your Message"></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <h3>Premium Kindergarten School</h3>
+    <p>Bogura, Bangladesh (Address Placeholder)</p>
+    <p>📞 +880 1XXXXXXXXX</p>
+    <p>© 2026 All Rights Reserved.</p>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+
+window.addEventListener('scroll', () => {
+    if(window.scrollY > 50){
+        navbar.classList.add('scrolled');
+    }else{
+        navbar.classList.remove('scrolled');
+    }
+});
+
+document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('active');
+});
+</script>
+
+<!-- PASTE MESSENGER CHATBOT SCRIPT HERE -->
+
+</body>
+</html>
